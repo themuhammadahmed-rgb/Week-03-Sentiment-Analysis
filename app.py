@@ -48,9 +48,16 @@ if st.button("Analyze Sentiment"):
         # Predict sentiment
         prediction = model.predict(review_vector)
 
-        # Display result
-    if prediction[0] == "positive":
-      st.success("😊 Positive Sentiment Detected!")
+        # Get prediction probabilities
+        probabilities = model.predict_proba(review_vector)
 
-    else:
-      st.error("😞 Negative Sentiment Detected!")    
+        # Get confidence of predicted class
+        confidence = max(probabilities[0]) * 100
+
+        # Display result
+        if prediction[0] == "positive":
+            st.success("😊 Positive Sentiment Detected!")
+        else:
+            st.error("😞 Negative Sentiment Detected!")
+
+        st.write(f"Prediction Confidence: {confidence:.2f}%")
