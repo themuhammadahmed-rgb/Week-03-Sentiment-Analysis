@@ -1,0 +1,2 @@
+Model,Accuracy,Precision,Recall,F1-Score
+Logistic Regression,81.5,83.36,87.54,85.4
