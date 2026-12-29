@@ -33,3 +33,24 @@ review = st.text_area(
     placeholder="Example: I absolutely love this product!",
     height=150
 )
+
+
+# Analyze button
+if st.button("Analyze Sentiment"):
+
+    if review.strip() == "":
+        st.warning("Please enter a review first.")
+
+    else:
+        # Convert review into TF-IDF features
+        review_vector = vectorizer.transform([review])
+
+        # Predict sentiment
+        prediction = model.predict(review_vector)
+
+        # Display result
+    if prediction[0] == "positive":
+      st.success("😊 Positive Sentiment Detected!")
+
+    else:
+      st.error("😞 Negative Sentiment Detected!")    
